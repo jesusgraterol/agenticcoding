@@ -117,8 +117,8 @@ export interface IWorkflowStep extends ISkillSummary {
 }
 
 /*
- * The eleven workflow steps in order. Purposes and "may change" summaries follow the jg-skills
- * README; update them whenever jg-skills adds, removes, or renames a skill or changes what one
+ * The workflow steps in order. Purposes and "may change" summaries follow each skill's page on
+ * jg-skills; update them whenever jg-skills adds, removes, or renames a skill or changes what one
  * may change.
  */
 export const WORKFLOW_STEPS = [
@@ -163,17 +163,26 @@ export const WORKFLOW_STEPS = [
   {
     marker: undefined,
     mayChange:
-      "Code, milestone status lines, and the overview table. In autonomous mode it also commits and pushes each milestone's files and the fixes from its final review of the whole plan.",
+      "Code, and the progress in plan.md and milestones.md. In autonomous mode it also commits and pushes each milestone's files and the fixes from its final review of the whole plan, then delivers the finished task.",
     purpose: 'Builds an agreed task, a plan, or its milestones; supervised by default, or auto.',
     skill: 'jg-execute',
     stage: 'build',
   },
   {
     marker: 'when-needed',
-    mayChange: 'Code, a regression test, and temporary logging it removes. Never commits.',
+    mayChange:
+      'Temporary logging it removes. Once you choose a direct fix, code and a regression test. Never commits.',
     purpose:
-      'Reproduces a bug, finds its cause, and fixes it with a regression test that fails first.',
+      'Reproduces a bug and finds its cause. You then choose a plan or a direct fix with a regression test that fails first.',
     skill: 'jg-debug',
+    stage: 'build',
+  },
+  {
+    marker: 'when-needed',
+    mayChange:
+      'Nothing while it diagnoses. If you ask for a contained fix, it makes that change through supervised jg-execute, without committing.',
+    purpose: 'Finds out what went wrong in another session and recommends a plan or a direct fix.',
+    skill: 'jg-debug-session',
     stage: 'build',
   },
   {
@@ -199,6 +208,15 @@ export const WORKFLOW_STEPS = [
     purpose:
       "Commits the current task's files, signed when signing is set up, and pushes the branch.",
     skill: 'jg-push',
+    stage: 'ship',
+  },
+  {
+    marker: undefined,
+    mayChange:
+      "Commits, pushes, merges, and deploys the task as far as you agreed, removes the task's own branches and worktrees, and marks the plan delivered.",
+    purpose:
+      'Takes finished work to where you agreed it should go, checks the result, and says whether the task is safe to close.',
+    skill: 'jg-deliver',
     stage: 'ship',
   },
   {

@@ -31,11 +31,11 @@ import {
 const EXECUTE_MODES = {
   supervised: {
     label: 'Supervised',
-    text: 'Builds the next milestone, or the whole plan when it has none, runs its checks, and stops. You run jg-review and jg-push.',
+    text: 'Builds the next milestone, or the whole plan when it has none, runs its checks, and stops. You run jg-review and jg-push, then jg-deliver once everything is built.',
   },
   autonomous: {
     label: 'Autonomous',
-    text: 'Builds, reviews, and pushes every remaining milestone, one at a time. It asks first before pushing to the default branch or publishing commits that were already unpushed. After the last milestone, it reviews the whole plan.',
+    text: 'Builds, reviews, and pushes every remaining milestone, one at a time. It asks first before pushing anywhere the plan did not agree to, or publishing earlier commits it cannot account for. After the last milestone, it reviews the whole plan and delivers it.',
   },
 } as const;
 
@@ -178,7 +178,8 @@ const buildSkillUrl = (skill: string): string =>
                   {step.skill === 'jg-push' && (
                     <p class="mt-5 border-l-2 border-accent pl-3 text-sm leading-6">
                       Publication always needs its own grant:{' '}
-                      <code class="text-accent">jg-push</code> for one change, or{' '}
+                      <code class="text-accent">jg-push</code> or{' '}
+                      <code class="text-accent">jg-deliver</code> for one change, or{' '}
                       <code class="text-accent">jg-execute auto</code> for a whole run.
                     </p>
                   )}

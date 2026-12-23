@@ -8,9 +8,11 @@ const WORKFLOW_SKILLS = [
   'jg-breakdown',
   'jg-execute',
   'jg-debug',
+  'jg-debug-session',
   'jg-pause',
   'jg-review',
   'jg-push',
+  'jg-deliver',
   'jg-review-session',
 ] as const;
 

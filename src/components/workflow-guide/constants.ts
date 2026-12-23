@@ -123,7 +123,7 @@ export const STEP_EXAMPLES: Record<Exclude<IWorkflowSkill, 'jg-execute'>, ITrans
     {
       invocation: 'jg-debug',
       speaker: 'developer',
-      text: 'A rotated key still authenticates for a few minutes.',
+      text: 'A rotated key still authenticates for a few minutes. Diagnose and fix it directly.',
     },
     {
       artifact: {
@@ -141,6 +141,30 @@ export const STEP_EXAMPLES: Record<Exclude<IWorkflowSkill, 'jg-execute'>, ITrans
       },
       speaker: 'agent',
       text: 'The auth cache was keyed by owner, so the old key stayed cached. session-cache.ts has the same pattern; reported, not changed.',
+    },
+  ],
+  'jg-debug-session': [
+    {
+      invocation: 'jg-debug-session org-api-keys',
+      speaker: 'developer',
+      text: 'Why did the run stop during milestone 3?',
+    },
+    {
+      artifact: {
+        lines: [
+          { kind: 'heading', text: 'Evidence' },
+          { kind: 'text', text: 'The audit event test failed the same way after three fixes' },
+          { kind: 'text', text: 'The test database has no audit_events table' },
+          { kind: 'heading', text: 'Cause' },
+          { kind: 'text', text: 'Confirmed: the test setup skips the new migration' },
+          { kind: 'heading', text: 'Next step' },
+          { kind: 'text', text: 'jg-execute: run the migration in the test setup' },
+        ],
+        status: { label: 'Cause found', tone: 'success' },
+        title: 'Why the session stopped',
+      },
+      speaker: 'agent',
+      text: 'Nothing has changed yet. The fix is small enough to make directly if you ask for it.',
     },
   ],
   'jg-pause': [
@@ -217,6 +241,27 @@ export const STEP_EXAMPLES: Record<Exclude<IWorkflowSkill, 'jg-execute'>, ITrans
       text: "Committed only this task's files, signed off and signed.",
     },
   ],
+  'jg-deliver': [
+    {
+      invocation: 'jg-deliver main',
+      speaker: 'developer',
+      text: 'The plan stopped at development. Take it live.',
+    },
+    {
+      artifact: {
+        lines: [
+          { kind: 'text', text: 'Committed and pushed: yes' },
+          { kind: 'text', text: 'Stops: development and main contain 7d03b18' },
+          { kind: 'text', text: 'Deployment: the live version matches main' },
+          { kind: 'text', text: 'Cleanup: no task branches or worktrees left' },
+          { kind: 'heading', text: 'Safe to close: yes' },
+        ],
+        status: { label: 'Delivered', tone: 'success' },
+        title: 'Closing report',
+      },
+      speaker: 'agent',
+    },
+  ],
   'jg-review-session': [
     { invocation: 'jg-review-session org-api-keys', speaker: 'developer' },
     {
@@ -263,7 +308,7 @@ export const SUPERVISED_EXECUTE_EXAMPLE: ITranscriptMessage[] = [
   },
 ];
 
-// jg-execute auto reviews and publishes every remaining milestone in order
+// jg-execute auto reviews and publishes every remaining milestone in order, then delivers the plan
 export const AUTONOMOUS_EXECUTE_EXAMPLE: ITranscriptMessage[] = [
   { invocation: 'jg-execute auto', speaker: 'developer' },
   {
@@ -278,14 +323,14 @@ export const AUTONOMOUS_EXECUTE_EXAMPLE: ITranscriptMessage[] = [
         { kind: 'text', text: 'checks passed, review clean, pushed 7d03b18' },
         { kind: 'heading', text: 'Whole plan' },
         { kind: 'text', text: 'review of milestones 1–3: Plan implemented as agreed' },
-        { kind: 'heading', text: 'Stopped' },
-        { kind: 'text', text: 'All milestones done. Nothing left uncommitted.' },
+        { kind: 'heading', text: 'Delivery' },
+        { kind: 'text', text: 'merged into development. Safe to close: yes' },
       ],
-      status: { label: '2 milestones pushed', tone: 'success' },
+      status: { label: 'Delivered', tone: 'success' },
       title: 'Run report',
     },
     speaker: 'agent',
-    text: 'The run pushes to feature/org-api-keys, so no default-branch confirmation was needed.',
+    text: 'The plan names development as its last stop, so the run delivered there without asking again.',
   },
 ];
 

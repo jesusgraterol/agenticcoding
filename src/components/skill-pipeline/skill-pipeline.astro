@@ -22,7 +22,7 @@ const PIPELINE_MODES = {
   autonomous: {
     label: 'Autonomous',
     shipNote:
-      'jg-execute auto runs jg-review and jg-push after each milestone, within its stop conditions.',
+      'jg-execute auto runs jg-review and jg-push after each milestone and jg-deliver at the end, within its stop conditions.',
   },
 } as const;
 
@@ -136,9 +136,10 @@ const stages = (Object.keys(WORKFLOW_STAGES) as IWorkflowStage[]).map((stage, in
     <div class="bg-inverse p-5 text-inverse-foreground sm:p-6">
       <p class="font-mono text-xs font-bold text-inverse-foreground/60 uppercase">Publication</p>
       <p class="mt-3 leading-7 font-semibold">
-        Publish only when explicitly authorized: <code class="text-inverse-accent">jg-push</code>{
-          ' '
-        }for one change, or <code class="text-inverse-accent">jg-execute auto</code> for a whole run.
+        Publish only when explicitly authorized: <code class="whitespace-nowrap text-inverse-accent"
+          >jg-push</code
+        > or{' '}<code class="whitespace-nowrap text-inverse-accent">jg-deliver</code> for one change,
+        or <code class="whitespace-nowrap text-inverse-accent">jg-execute auto</code> for a whole run.
       </p>
       <p class="mt-2 text-sm leading-6 text-inverse-foreground/70">
         Implementation authority alone never publishes.
