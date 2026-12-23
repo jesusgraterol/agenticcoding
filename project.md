@@ -664,7 +664,8 @@ The visualization MUST expose five ordered stages:
 #### Review
 
 - make the agent the primary evidence operator and the developer the acceptance authority
-- run through `jg-review` for the current task's uncommitted work and `jg-review <target-branch>` for a branch
+- run through `jg-review` for everything built so far for the current plan or task, committed or not, and `jg-review <target-branch>` for a branch
+- show what the review covered and what it did not, so a clean verdict never hides unreviewed work
 - require the agent to report findings before praise or summary
 - inspect correctness and regressions
 - inspect scope and duplication
