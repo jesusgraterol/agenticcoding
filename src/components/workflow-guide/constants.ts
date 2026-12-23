@@ -39,7 +39,7 @@ export const STEP_EXAMPLES: Record<Exclude<IWorkflowSkill, 'jg-execute'>, ITrans
           { kind: 'text', text: 'src/tokens/token.model.ts, token.service.ts, routes.ts' },
           { kind: 'heading', text: '## Approval required' },
         ],
-        title: 'coding-agent-planning/1792040000_org-api-keys/plan.md',
+        title: 'jg-plans/1792040000_org-api-keys/plan.md',
       },
       speaker: 'agent',
       text: 'Plan saved. Approve it to start.',
@@ -167,18 +167,21 @@ export const STEP_EXAMPLES: Record<Exclude<IWorkflowSkill, 'jg-execute'>, ITrans
     {
       artifact: {
         lines: [
+          { kind: 'heading', text: 'Coverage' },
+          { kind: 'text', text: 'Covered: milestone 1, 6 uncommitted files' },
+          { kind: 'text', text: 'Not covered: milestones 2 and 3, not built yet' },
           { kind: 'heading', text: 'Findings' },
           {
             kind: 'text',
-            text: "1. High: members can list another organization's keys (token.service.ts:42)",
+            text: "1. Blocking: members can list another organization's keys (token.service.ts:42)",
           },
           { kind: 'heading', text: 'Checks run' },
           { kind: 'text', text: 'unit, integration, typecheck: passed' },
           { kind: 'heading', text: 'Verdict' },
-          { kind: 'text', text: 'Not ready' },
+          { kind: 'text', text: 'Not ready: milestone 1 of 3' },
         ],
         status: { label: 'Not ready', tone: 'error' },
-        title: 'Review of 6 task files',
+        title: 'Review of milestone 1',
       },
       speaker: 'agent',
     },
@@ -188,7 +191,7 @@ export const STEP_EXAMPLES: Record<Exclude<IWorkflowSkill, 'jg-execute'>, ITrans
     },
     {
       speaker: 'agent',
-      text: 'Fixed with a regression test. Second review: Ready to commit.',
+      text: 'Fixed with a regression test. The second review says Ready to commit: milestone 1 of 3.',
     },
   ],
   'jg-push': [
@@ -219,6 +222,8 @@ export const STEP_EXAMPLES: Record<Exclude<IWorkflowSkill, 'jg-execute'>, ITrans
     {
       artifact: {
         lines: [
+          { kind: 'text', text: 'Covered: milestones 1–3, all committed' },
+          { kind: 'text', text: 'Not covered: nothing' },
           { kind: 'heading', text: '## Issues' },
           { kind: 'text', text: 'None' },
           { kind: 'heading', text: '## Doubts' },
@@ -227,7 +232,7 @@ export const STEP_EXAMPLES: Record<Exclude<IWorkflowSkill, 'jg-execute'>, ITrans
             text: '1. "e2e passed" has no CI run for 7d03b18. Settle it with gh run list --commit 7d03b18.',
           },
           { kind: 'heading', text: '## Verdict' },
-          { kind: 'text', text: "Couldn't confirm everything" },
+          { kind: 'text', text: "Couldn't confirm everything: milestones 1–3" },
         ],
         status: { label: 'Doubt to settle', tone: 'warning' },
         title: 'Review of the delivered milestones',

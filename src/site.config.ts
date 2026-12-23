@@ -131,7 +131,7 @@ export const WORKFLOW_STEPS = [
   },
   {
     marker: undefined,
-    mayChange: 'Writes plan.md under coding-agent-planning/ and removes a stale milestones.md.',
+    mayChange: 'Writes plan.md under jg-plans/ and removes a stale milestones.md.',
     purpose:
       'Settles your decisions with you, then creates or revises an implementation-ready plan.',
     skill: 'jg-plan',
@@ -188,7 +188,7 @@ export const WORKFLOW_STEPS = [
     marker: undefined,
     mayChange: "No files. With a target branch, it may refresh that branch's remote-tracking ref.",
     purpose:
-      "Reviews the task's changes against its plan, a finished plan as a whole, or the branch against a target.",
+      'Reviews everything built for a plan or task, committed or not, or a branch against a target, and says what it covered.',
     skill: 'jg-review',
     stage: 'ship',
   },
@@ -243,5 +243,5 @@ export const REVIEW_OUTCOMES = [
 // publication dates of the workflow page
 export const WORKFLOW_PAGE_DATES = {
   publishedAt: '2026-10-15',
-  updatedAt: '2026-10-15',
+  updatedAt: '2026-12-23',
 } as const;

@@ -51,7 +51,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     for (const [skill, name] of [
       ['jg-challenge-plan', 'Challenge Revision required'],
       ['jg-pause', 'Where things stand Paused'],
-      ['jg-review', 'Review of 6 task files Not ready'],
+      ['jg-review', 'Review of milestone 1 Not ready'],
     ] as const) {
       await expect(
         page.getByRole('article', { name: skill, exact: true }).getByRole('figure'),
