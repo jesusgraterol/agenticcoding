@@ -130,7 +130,11 @@ const buildSkillUrl = (skill: string): string =>
           label={label + ' workflow steps'}
         >
           {steps.map((step) => (
-            <Step title={step.skill}>
+            // the two columns need the full width, not the reading width Step gives its content
+            <Step
+              class="[&>article>div]:max-w-none"
+              title={step.skill}
+            >
               <div
                 slot="title"
                 id={step.skill}

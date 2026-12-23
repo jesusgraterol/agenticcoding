@@ -50,6 +50,27 @@ test.describe('workflow guide', () => {
     await expect(page.getByRole('heading', { level: 3 })).toHaveText(WORKFLOW_SKILLS);
   });
 
+  test('spreads each step and its example across the full page width on desktop', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/workflow/');
+
+    for (const skill of WORKFLOW_SKILLS) {
+      const step = page.getByRole('article', { name: skill, exact: true });
+      // the example's right edge meets the step's, so no empty column is left beside it
+      const unusedWidth = await step.evaluate((article) => {
+        const example = article.querySelector('ol[aria-label^="Example:"]');
+
+        return example === null
+          ? Number.POSITIVE_INFINITY
+          : article.getBoundingClientRect().right - example.getBoundingClientRect().right;
+      });
+
+      expect(unusedWidth, `${skill} leaves unused width`).toBeLessThanOrEqual(1);
+    }
+  });
+
   test('states the explicit-only verification limit beside the install command', async ({
     page,
   }) => {
