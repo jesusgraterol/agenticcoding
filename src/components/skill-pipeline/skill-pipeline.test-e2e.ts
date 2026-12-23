@@ -18,9 +18,11 @@ test.describe('skill pipeline', () => {
       '/workflow/#jg-breakdown',
       '/workflow/#jg-execute',
       '/workflow/#jg-debug',
+      '/workflow/#jg-debug-session',
       '/workflow/#jg-pause',
       '/workflow/#jg-review',
       '/workflow/#jg-push',
+      '/workflow/#jg-deliver',
       '/workflow/#jg-review-session',
     ]);
   });
@@ -33,7 +35,7 @@ test.describe('skill pipeline', () => {
     const shipStage = page.locator('[data-pipeline-stage="ship"]');
     const supervisedNote = shipStage.getByText('You run these yourself when you are ready.');
     const autonomousNote = shipStage.getByText(
-      'jg-execute auto runs jg-review and jg-push after each milestone, within its stop conditions.',
+      'jg-execute auto runs jg-review and jg-push after each milestone and jg-deliver at the end, within its stop conditions.',
     );
     const executeLink = page.locator(
       '[data-pipeline-stage="build"] a[href="/workflow/#jg-execute"]',

@@ -218,7 +218,7 @@ Another required concept is:
 
 ### 6.6 Plan → Challenge → Breakdown when useful → Execute → Review
 
-This is the primary change-development sequence taught by the project. Each stage runs through an explicitly invoked jg skill: `jg-plan`, `jg-challenge-plan`, `jg-breakdown`, `jg-execute`, and `jg-review`. An optional `jg-brainstorm` conversation may precede the plan, `jg-debug` finds and fixes a bug whose cause is not obvious, and `jg-pause` stops the agent at a safe point.
+This is the primary change-development sequence taught by the project. Each stage runs through an explicitly invoked jg skill: `jg-plan`, `jg-challenge-plan`, `jg-breakdown`, `jg-execute`, and `jg-review`. An optional `jg-brainstorm` conversation may precede the plan, `jg-debug` finds the cause of a bug that is not obvious and fixes it when the developer chooses a direct fix, `jg-debug-session` does the same for a problem in another session, and `jg-pause` stops the agent at a safe point.
 
 **Plan**
 
@@ -244,8 +244,8 @@ The coding agent must assume the implementation may contain mistakes and inspect
 
 Publication is not a sixth lifecycle stage. It requires its own explicit grant, given in one of two ways:
 
-- **per change:** the developer invokes `jg-push` after `jg-review`
-- **per run:** the developer invokes `jg-execute auto`, which reviews and publishes each milestone and stops when a decision, scope change, repeated failure, incomplete review, merge conflict, or failed push needs the developer
+- **per change:** the developer invokes `jg-push` after `jg-review`, or `jg-deliver` to take finished work to its agreed stops
+- **per run:** the developer invokes `jg-execute auto`, which reviews and publishes each milestone, delivers the finished plan to its agreed stops, and stops when a decision, scope change, repeated failure, incomplete review, merge conflict, or failed push needs the developer
 
 Implementation authority, plan approval, and milestone completion never imply publication. Staging, signing, and destination follow the repository's own policy or the invoked skill.
 
@@ -681,7 +681,7 @@ Review must lead to one of three explicit outcomes:
 - **Continue** when an accepted milestone is complete and another authorized slice remains
 - **Complete** when the accepted state satisfies the task contract and no implementation work remains
 
-Publication MUST appear beside this sequence as an explicit grant, not as a numbered stage. A supervised/autonomous toggle MUST show who runs `jg-review` and `jg-push` in each mode: the developer invokes them in supervised mode, and `jg-execute auto` runs them after each milestone once the developer has granted the run. Publication must never appear to follow automatically from Review, plan approval, implementation authority, or milestone completion.
+Publication MUST appear beside this sequence as an explicit grant, not as a numbered stage. A supervised/autonomous toggle MUST show who runs `jg-review` and `jg-push` in each mode: the developer invokes them in supervised mode, and `jg-execute auto` runs them after each milestone, and `jg-deliver` at the end, once the developer has granted the run. Publication must never appear to follow automatically from Review, plan approval, implementation authority, or milestone completion.
 
 The toggle MUST work without JavaScript, keep both modes in the static HTML, and remain keyboard operable.
 
@@ -1468,14 +1468,14 @@ Prompt copy controls must copy the exact canonical prompt text shown in the reci
 The `/workflow` page shows the workflow running through jg skills. It MUST include:
 
 - an install command block with a copy control, the explicit-only verification note, one line on invocation syntax, and one line stating that skills defer engineering standards to the repository's `AGENTS.md`, linking to `/start`
-- one section per stage (Plan, Build, Ship) and one step per skill, anchored by the skill name: `jg-brainstorm`, `jg-plan`, `jg-challenge-plan`, `jg-breakdown`, `jg-execute`, `jg-debug`, `jg-pause`, `jg-review`, `jg-push`
+- one section per stage (Plan, Build, Ship) and one step per skill, anchored by the skill name: `jg-brainstorm`, `jg-plan`, `jg-challenge-plan`, `jg-challenge-session`, `jg-breakdown`, `jg-execute`, `jg-debug`, `jg-debug-session`, `jg-pause`, `jg-review`, `jg-push`, `jg-deliver`, `jg-review-session`
 - for each step: a one-sentence purpose, an "Optional" or "When needed" marker where applicable, what the skill may change, a short example transcript with one artifact, and a link to the skill's page on jg-skills
-- a supervised/autonomous toggle on `jg-execute` that shows the autonomous cycle (implement, checks, review, fix, push) and its stop conditions
+- a supervised/autonomous toggle on `jg-execute` that shows the autonomous cycle (implement, checks, review, fix, push), the delivery that ends it, and its stop conditions
 - a `jg-debug` example with a failing test, the fix, and the passing test
 - the Correct, Continue, or Complete outcomes on `jg-review`, noting `jg-review <target-branch>` for branches
 - a closing section that lists `jg-command`, `jg-feedback`, and `jg-session` and points to the cookbook for situations no skill covers
 
-The examples continue one fictional feature across all steps. What each skill may change MUST match the "What it may change" column of the jg-skills README. The step catalog lives in the site configuration and MUST be updated when jg-skills adds, removes, or renames a skill, or changes what one may change.
+The examples continue one fictional feature across all steps. What each skill may change MUST match that skill's page on jg-skills. The step catalog lives in the site configuration and MUST be updated when jg-skills adds, removes, or renames a skill, or changes what one may change.
 
 ## 17. Interaction requirements
 
@@ -1797,7 +1797,7 @@ Do not create a large bespoke CSS framework.
 .
 ├── .github/
 │   └── workflows/
-├── coding-agent-planning/
+├── jg-plans/
 │   └── <unix-seconds>_<descriptive-slug>/
 │       ├── plan.md
 │       └── milestones.md
@@ -1846,7 +1846,7 @@ Do not create a large bespoke CSS framework.
 
 This is a suggested ownership model, not permission to create meaningless directories or split trivial files. The coding agent must keep implementation units cohesive and follow the repository's final established conventions.
 
-Each directory under `coding-agent-planning/` owns one authoritative `plan.md` and, only when useful, one `milestones.md`. This repository keeps those planning artifacts under version control; they are workflow records rather than Astro source inputs or generated website content.
+When a change has a plan, its directory under `jg-plans/` owns one authoritative `plan.md` and, only when useful, one `milestones.md`. This repository keeps those planning artifacts under version control; they are workflow records rather than Astro source inputs or generated website content.
 
 ### 21.9 Central site configuration
 
@@ -2046,7 +2046,7 @@ Use browser-level tests for important user-visible flows:
 - homepage exposes the engineering-contract layers, Challenge stage, Correct/Continue/Complete outcomes, and the supervised/autonomous publication toggle
 - direct navigation to every public route succeeds
 - a cookbook deep link works when loaded directly
-- the workflow page exposes nine skill steps with their jg-skills links and a working install-command copy control
+- the workflow page exposes every skill step with its jg-skills link and a working install-command copy control
 - `/AGENTS.md` returns the canonical foundation
 - `/refine.txt` returns the canonical prompt
 - copied resource text matches the canonical source
@@ -2212,7 +2212,7 @@ The first production release is complete only when all of the following are true
 - Evidence is consistently shown as agent-operated and developer-governed
 - developer accountability remains explicit while code inspection is proportional and risk-triggered
 - the maturity path from direct code review to evidence-led acceptance is present
-- the workflow page documents all nine skill steps, including `jg-challenge-plan` as read-only and advisory and both `jg-review` forms with their distinct scopes
+- the workflow page documents every skill step, including `jg-challenge-plan` as read-only and advisory and both `jg-review` forms with their distinct scopes
 - publication is shown as an explicit grant, per change or per autonomous run, with the limits of autonomous runs
 - the ready-to-use foundation is complete
 - the refinement prompt is complete
